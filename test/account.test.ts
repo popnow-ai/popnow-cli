@@ -191,7 +191,8 @@ describe("account mode", () => {
     expect(reg.redirect_uris[0]).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/callback$/);
     expect(reg.token_endpoint_auth_method).toBe("none");
     const file = join(dir, "account.json");
-    expect((await stat(file)).mode & 0o777).toBe(0o600);
+    // Windows has no POSIX file modes; the file sits in the user's own profile folder there.
+    if (process.platform !== "win32") expect((await stat(file)).mode & 0o777).toBe(0o600);
     const saved = JSON.parse(await readFile(file, "utf8")) as { accessToken: string; refreshToken: string };
     expect(saved.accessToken).toBe("at-1");
     expect(saved.refreshToken).toBe("rt-1");
