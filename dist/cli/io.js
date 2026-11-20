@@ -224,7 +224,7 @@ export function describeNextStep(error, env) {
         case 401:
             return `Next: ${describeApiKeyState(env)} Create or rotate a key at ${CONSOLE_KEYS_URL}.`;
         case 40201:
-            return `Next: the API balance cannot cover this task's hold. Add funds at ${ADD_FUNDS_URL} (website credits do not pay for API calls), then run it again.`;
+            return `Next: the balance cannot cover this task's hold. Add funds at ${ADD_FUNDS_URL}, then run it again.`;
         case 40202:
             return `Next: this key's spend cap was reached. Raise it at ${CONSOLE_KEYS_URL}, or wait for it to reset.`;
         case 403:

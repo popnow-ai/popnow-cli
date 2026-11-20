@@ -15,7 +15,7 @@ popnow status                  # no key needed: checks the API answers
 popnow balance                 # API balance in USD
 ```
 
-The API balance is prepaid in USD at https://popnow.ai/api/console/billing and is separate from popnow.ai website credits. Create keys at https://popnow.ai/api/console/keys.
+API calls are paid in USD from your PopNow balance, the same balance as on popnow.ai (1 credit = $0.001); add funds at https://popnow.ai/api/console/billing. Create keys at https://popnow.ai/api/console/keys.
 
 ## Find a model and its input
 

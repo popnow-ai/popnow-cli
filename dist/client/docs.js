@@ -18,7 +18,7 @@ export const DOC_TOPICS = [
     topic("authentication", "Authentication", "Key format, storage, per-key restrictions and rotation."),
     topic("models", "Models", "Model IDs, prices and input schemas."),
     topic("tasks", "Tasks", "Create, follow, wait for, list, retry and purge tasks."),
-    topic("billing", "API balance and billing", "The separate USD API balance: holds, final charges, quotes, usage and spend caps."),
+    topic("billing", "API balance and billing", "Your PopNow balance in USD: holds, final charges, quotes, usage and spend caps."),
     topic("media", "Media", "Send reference files by URL or upload, and download outputs."),
     topic("assets", "Assets and LoRA files", "The private asset library and popnow://a/ URIs."),
     topic("webhooks", "Webhooks", "Receive finished tasks and verify signatures."),

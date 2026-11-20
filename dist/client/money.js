@@ -5,7 +5,7 @@
  * The integer credit fields (1 credit = $0.001) are deprecated display projections. They are read
  * only when a response carries no USD field, which is how responses from older servers look.
  */
-/** Where API users add funds. Website credits do not pay for API calls. */
+/** Where API users add funds (the same PopNow balance as the website). */
 export const ADD_FUNDS_URL = "https://popnow.ai/api/console/billing";
 /** USD prices for every model on the API. */
 export const API_PRICING_URL = "https://popnow.ai/api/pricing";

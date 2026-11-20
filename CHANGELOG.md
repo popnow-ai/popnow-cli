@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Billing wording follows the one-balance account: the CLI, its skill and `llms.txt` say API calls are paid in USD from your PopNow balance, the same balance as on popnow.ai (1 credit = $0.001), instead of a separate API balance.
+
 ## [0.2.0] - 2026-11-01
 
 The PopNow API bills in exact USD from its own API balance, separate from website credits. The CLI now shows,

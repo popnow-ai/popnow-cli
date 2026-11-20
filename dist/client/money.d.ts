@@ -1,5 +1,5 @@
 import type { Balance, CreatedTask, CreateTaskRequest, TaskQuote, TaskRecord } from "./types.js";
-/** Where API users add funds. Website credits do not pay for API calls. */
+/** Where API users add funds (the same PopNow balance as the website). */
 export declare const ADD_FUNDS_URL = "https://popnow.ai/api/console/billing";
 /** USD prices for every model on the API. */
 export declare const API_PRICING_URL = "https://popnow.ai/api/pricing";

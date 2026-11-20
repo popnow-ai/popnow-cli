@@ -26,9 +26,8 @@
 
 PopNow AI ([popnow.ai](https://popnow.ai)) is the world's first AI studio with automatic price protection, a browser-based studio for videos, images and music: image-to-video, text-to-video, AI images,
 music and speech, one-tap trending video effects and image styles. The CLI calls the same models through the
-PopNow API, which bills in exact USD from its own API balance: fund it at
-[popnow.ai/api/console/billing](https://popnow.ai/api/console/billing). Website credits do not pay for API
-calls. Every billable command shows the price in USD first and asks before it spends anything; failed runs
+PopNow API, which bills in exact USD from your PopNow balance, the same balance as on popnow.ai
+(1 credit = $0.001); add funds at [popnow.ai/api/console/billing](https://popnow.ai/api/console/billing). Every billable command shows the price in USD first and asks before it spends anything; failed runs
 release their hold automatically.
 
 Every API call is quoted in USD before it runs, and failed tasks are refunded to your API balance automatically.
@@ -272,8 +271,8 @@ Install the CLI, export `POPNOW_API_KEY`, then run `popnow jobs create --model a
 Every model has a USD price, listed by `popnow models list` and at
 [popnow.ai/api/pricing](https://popnow.ai/api/pricing). `popnow jobs quote` prices the exact request without
 holding anything, and `popnow jobs create` always shows that quote in USD and asks before it creates the task.
-Failed tasks release their hold, so they cost nothing. API calls are paid from the API balance, which is
-separate from website credits; add funds at [popnow.ai/api/console/billing](https://popnow.ai/api/console/billing).
+Failed tasks release their hold, so they cost nothing. API calls are paid in USD from your PopNow balance, the same
+balance as on popnow.ai; add funds at [popnow.ai/api/console/billing](https://popnow.ai/api/console/billing).
 
 ### How do I use the PopNow CLI in CI or a shell script without a prompt?
 

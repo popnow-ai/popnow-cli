@@ -28,7 +28,7 @@
 
 - Model IDs look like `<maker>/<model>/<task>`, e.g. `alibaba/z-image-turbo/text-to-image`, `alibaba/wan-3.0/image-to-video`.
 - Responses use the envelope `{code,msg,data,request_id}`; errors print a `Next:` hint per business code.
-- Billing: the API has its own USD balance, separate from website credits; add funds at https://popnow.ai/api/console/billing. USD amounts are exact decimal strings (up to nine decimals). Credit fields (`maxCredits`, `credits`, `availableCredits`, ...) are deprecated display projections.
+- Billing: USD from your PopNow balance, the same balance as on popnow.ai (1 credit = $0.001); add funds at https://popnow.ai/api/console/billing. USD amounts are exact decimal strings (up to nine decimals). Credit fields (`maxCredits`, `credits`, `availableCredits`, ...) are deprecated display projections.
 - Task states: queued, running, succeeded, failed, expired. Failed tasks release their hold. Output links last about 20 minutes.
 - Skill folders: Claude Code `~/.claude/skills` (`.claude/skills`), Codex `~/.agents/skills` (`.agents/skills`), Cursor `~/.cursor/skills` (`.cursor/skills`), Gemini CLI `~/.gemini/skills` (`.gemini/skills`), GitHub Copilot `~/.copilot/skills` (`.github/skills`), OpenCode `~/.config/opencode/skills` (`.opencode/skills`).
 
