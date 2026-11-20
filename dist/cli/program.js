@@ -9,6 +9,7 @@ import { ADD_FUNDS_URL, balanceUsd, formatUsd, holdConfirmation, isZeroOrNegativ
 import { verifyAccountEndpoint, verifyTaskCallback } from "../client/webhooks.js";
 import { CLI_VERSION } from "../version.js";
 import { defaultCliIo, describeNextStep, describeServiceStatus, describeTaskRetention, inferUploadContentType, outputValue, parseRetentionSeconds, parseUploadContentType, readInputObject, requireConfirmation, } from "./io.js";
+import { loadSession, printAccountBalance, registerAccountCommands } from "./account.js";
 import { registerSkillsCommands } from "./skills.js";
 /**
  * "The task was accepted, but waiting for it failed." Its own type, so the task id reaches the
@@ -136,9 +137,10 @@ export function createCli(dependencies = {}, outcome = { exitCode: 0 }) {
     program.exitOverride();
     program
         .name("popnow")
-        .description("Official CLI for the PopNow API. Reads the API key from POPNOW_API_KEY; it is never accepted as an argument.")
+        .description("Official PopNow CLI. Sign in with your PopNow account (popnow login) to create with your credits, or set POPNOW_API_KEY to call the API in USD; the key is never accepted as an argument.")
         .version(CLI_VERSION)
         .option("--json", "emit machine-readable JSON")
+        .option("--account", "use your signed-in PopNow account even when POPNOW_API_KEY is set")
         .option("--base-url <url>", `API origin (default POPNOW_BASE_URL or ${DEFAULT_BASE_URL})`)
         .option("--timeout-ms <milliseconds>", "per-request timeout", integer)
         .option("--max-retries <count>", "retries for safe requests (0-5)", integer)
@@ -148,6 +150,18 @@ export function createCli(dependencies = {}, outcome = { exitCode: 0 }) {
         writeErr: (text) => io.stderr(text),
     });
     const json = () => Boolean(program.opts().json);
+    const accountContext = {
+        io,
+        json,
+        fetch: dependencies.fetch ?? fetch,
+        ...(dependencies.homeDir === undefined ? {} : { homeDir: dependencies.homeDir }),
+        fail: () => {
+            outcome.exitCode = 1;
+        },
+    };
+    /** Account (credits) when asked with --account, or when signed in and no API key is set. */
+    const useAccount = async () => Boolean(program.opts().account) ||
+        (!io.env.POPNOW_API_KEY && (await loadSession(accountContext)) !== undefined);
     const baseUrl = () => program.opts().baseUrl ?? io.env.POPNOW_BASE_URL ?? DEFAULT_BASE_URL;
     const client = () => {
         const options = program.opts();
@@ -231,8 +245,12 @@ export function createCli(dependencies = {}, outcome = { exitCode: 0 }) {
     // Account
     program
         .command("balance")
-        .description("show the API balance in USD: available, held and total")
+        .description("show your balance: credits when signed in with your account, USD with an API key")
         .action(async () => {
+        if (await useAccount()) {
+            await printAccountBalance(accountContext);
+            return;
+        }
         const balance = await client().getBalance();
         if (json()) {
             outputValue(balance, true, io);
@@ -584,6 +602,7 @@ export function createCli(dependencies = {}, outcome = { exitCode: 0 }) {
         for (const result of results)
             io.stdout(`${result.text}\n  ${result.url}\n`);
     });
+    registerAccountCommands(program, accountContext);
     return program;
 }
 export async function runCli(argv = process.argv, dependencies = {}) {

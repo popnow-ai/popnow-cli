@@ -6,6 +6,7 @@
 
 - `npm install -g @popnow/cli` (or `npx @popnow/cli <command>`).
 - API key from https://popnow.ai/api/console/keys, read only from the `POPNOW_API_KEY` environment variable (never a CLI argument). Optional `POPNOW_BASE_URL` (default `https://api.popnow.ai`).
+- Or sign in with a PopNow account: `popnow login` (browser OAuth, no key). Then `popnow tools`, `popnow run <tool> --arg key=value` and `popnow balance` use the account's credits through https://api.popnow.ai/mcp; paid runs show the price in credits and ask first (`--max-credits <n>` or `--yes` in scripts, `--consent` for photos of real people). Local files: `popnow upload <files>` or `popnow run <tool> --file image_url=./photo.png`. `popnow whoami` shows the active mode; `--account` forces the account when `POPNOW_API_KEY` is set; `popnow logout` signs out.
 
 ## Commands
 

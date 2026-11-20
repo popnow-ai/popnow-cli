@@ -61,6 +61,32 @@ popnow jobs create \
   --wait
 ```
 
+## Use your PopNow account
+
+No API key? Sign in with your PopNow account and create with your credits, the same way as in Claude, ChatGPT and
+the other apps that connect to PopNow. The CLI opens the PopNow sign-in page in your browser and keeps the
+sign-in on this computer only.
+
+```bash
+popnow login                     # opens popnow.ai to sign in; --no-browser prints the link instead
+popnow balance                   # your credits
+popnow tools                     # everything your account can do: images, video, music, voice, ads, games…
+popnow run create_image --arg prompt="A lighthouse in a storm, cinematic" --arg aspect_ratio=16:9
+popnow run create_video --arg prompt="Waves crash on the rocks" --arg duration_seconds=5
+popnow run edit_image --file image_url=./product.png --arg prompt="On a marble counter, soft daylight"
+popnow upload ./clip.mp4         # prints a popnow:// link to pass to any tool
+popnow logout
+```
+
+Larger runs show their price in credits and ask before anything is made. In scripts, approve a known price with
+`--max-credits <credits>` (or `--yes` to accept the quoted price). Photos, video or audio of real people you bring
+need your consent: read the message the tool shows, then run again with `--consent`. `popnow run` also takes all
+arguments at once with `--args '{"prompt": "…"}'` or `--args-file`.
+
+Which mode a command uses depends on how you signed in: with `POPNOW_API_KEY` set, the API commands below bill in
+USD; when you are signed in and no key is set, `balance` shows credits. `--account` uses your account even when a
+key is set, and `popnow whoami` shows which is active.
+
 ## Features
 
 | Command | What it does | Key needed |
@@ -189,7 +215,8 @@ The command exits 0 when the signature is valid and 1 when it is not, with the r
 
 | Setting | Flag | Environment | Default |
 | --- | --- | --- | --- |
-| API key | (none, by design) | `POPNOW_API_KEY` | required for account commands |
+| API key | (none, by design) | `POPNOW_API_KEY` | required for API commands |
+| Account sign-in | `popnow login`, `--account` | `POPNOW_CONFIG_DIR` (where the sign-in is kept) | `~/.config/popnow` (`%APPDATA%\popnow` on Windows) |
 | API origin | `--base-url` | `POPNOW_BASE_URL` | `https://api.popnow.ai` |
 | Request timeout | `--timeout-ms` | | 60000 |
 | Retries for safe requests | `--max-retries` | | 2 (at most 5) |

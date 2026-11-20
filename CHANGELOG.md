@@ -9,7 +9,11 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-11-21
+
+### Added
+
+- Account mode: `popnow login` signs in with a PopNow account in the browser (OAuth with PKCE and a loopback redirect, no API key), and `popnow tools`, `popnow run <tool>` and `popnow balance` then use the account's credits through the PopNow MCP server. Paid runs show the price in credits and ask first; `--max-credits` and `--yes` approve in scripts. `popnow upload` and `popnow run --file key=path` put local photos, video or audio into the account and pass their popnow:// links. `popnow logout` revokes the sign-in, `popnow whoami` shows which mode is active, and `--account` uses the account even when `POPNOW_API_KEY` is set.
 
 ### Fixed
 

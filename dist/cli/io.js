@@ -12,7 +12,8 @@ function openInBrowser(url) {
     const [command, args] = process.platform === "darwin"
         ? ["open", [url]]
         : process.platform === "win32"
-            ? ["cmd", ["/c", "start", "", url]]
+            ? // cmd's start would split the URL at every "&"; the URL protocol handler takes it whole
+                ["rundll32", ["url.dll,FileProtocolHandler", url]]
             : ["xdg-open", [url]];
     return new Promise((resolve) => {
         try {
